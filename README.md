@@ -1,64 +1,70 @@
-# Harpsichord Stringing Calculator
+# Stringing Calculator
 
-A browser-based tool for designing and analyzing **harpsichord string scales**. It brings together string lengths, pitch, commercial wire diameters, breaking-strength data, safety factors, and estimated tensions in an interactive worksheet.
+**A web-based scientific and practical tool for the design, analysis and reconstruction of historical keyboard instrument stringing.**
 
-The application is intended for harpsichord builders, restorers, and researchers who want to compare possible stringing arrangements and document their work.
+[**Open Stringing Calculator**](https://mv-pereira.github.io/Stringing-Calculator/) · [**Instruction manual**](MANUAL.md)
 
-## Features
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-- **Pitch and transposition:** set the `a¹` reference pitch (415.3 Hz by default) and shift the calculated pitches in semitone steps. Frequencies are calculated using **equal temperament**.
-- **String-scale worksheet:** enter or edit speaking lengths in millimeters for individual notes, and view frequency (Hz), *fL-scale* (m/s), wire diameter (mm), and estimated tension (kgf).
-- **Wire database:** compare diameter-dependent wire data included in the application for Malcolm Rose, Instrument Workshop, Zuckermann, Vogel, Birkett, Voss, Microfil FADD, Ormiston, and Mount Joy (modern steel). Availability varies by manufacturer and material.
-- **Material comparisons:** display wire-related *fL* values and calculated safety factors for red brass, brass, and iron/steel where data are available.
-- **Diameter selection:** calculate a suggested commercial wire diameter, adjust the choice for individual notes using `−` / `+`, and reset the adjustments. A separate control sets the smallest wire size at `f²`.
-- **Safety-factor highlighting:** set a safety-factor limit and see color-coded warnings when calculated values fall below that limit.
-- **Length interpolation:** fill in known string lengths, then estimate missing intermediate lengths using a **natural cubic spline** or a **not-a-knot spline**.
-- **Charts:** generate plots of *fL-scale*, string tension, and string lengths on a logarithmic scale.
-- **Project files:** save and reopen work as local `.json` files, including project comments, settings, entered lengths, and diameter adjustments.
+## About
 
-## Getting started
+Stringing Calculator brings together string mechanics, historical organology and workshop practice in a single application. It is intended for instrument makers, restorers, conservators, researchers and students working with harpsichords, virginals, spinets, clavichords, fortepianos and other historical keyboard instruments.
 
-No installation or build process is required.
+Its purpose is to support informed decisions about stringing and instrument geometry by allowing historical evidence, mechanical calculations and alternative construction hypotheses to be examined together. It can be used both to study existing instruments and to develop new stringing plans for historical reconstructions or original designs.
 
-1. Download `calculadora_cordas07.html` from this repository.
-2. Open it in a modern web browser.
-3. Set the reference pitch, transposition, wire manufacturer, and safety-factor limit.
-4. Enter or adjust the **Length (mm)** values in the note table. The file contains example values that you can replace.
-5. Set the `f²` wire-size control. Review the suggested diameters, material data, safety factors, and tensions; use the per-note `−` / `+` buttons when needed.
-6. Optionally interpolate missing lengths, generate charts, and use **Save Project** to download a `.json` file. Use **Open Project** to restore it later.
+## Main features
 
-**Interpolation requirements:** the natural spline needs at least **three** entered lengths; the not-a-knot spline needs at least **four**. Only empty entries between the first and last entered points are filled.
+- **String mechanics:** calculation of tension, stress, linear mass, frequency–length relationships, breaking limits, safety factors and total string load.
+- **Stringing design:** D²L-based gauge distribution, automatic selection of materials and commercial wire diameters, manual specifications, configurable wire catalogues and historical load modulation.
+- **Instrument geometry:** interpolation of missing speaking lengths, estimation of complementary lengths, compass extension and chromatic reconstruction, with support for multiple registers, short octaves and shared physical strings.
+- **String construction:** plain and wound strings, including open and close winding models, with comparisons between alternative constructions.
+- **Historical research:** an integrated library of 295 documentary variants, with instrument measurements, historical gauge markings and source information where available. Historical references can be compared with the current project.
+- **Workshop planning:** physical string counts, material requirements and purchase estimates, fabrication information, graphical analysis and data export.
+- **Project management:** multiple worksheets, editable project data, JSON import/export, CSV exports and graphical outputs.
 
-## Main calculations
+## Experimental laboratories
 
-The worksheet uses the reference pitch and equal-tempered semitone relationships to calculate note frequencies. For each note with a known speaking length, it calculates:
+Six dedicated laboratories complement the main calculator. They support comparative investigations without automatically modifying the active project.
 
-- **fL-scale (m/s):** frequency in hertz multiplied by speaking length in meters.
-- **Safety factor:** a logarithmic comparison between the calculated *fL-scale* and the *fL-wire* value stored for the selected wire diameter and material.
-- **Commercial wire diameter:** a calculated diameter mapped to available wire sizes, with optional manual steps up or down.
-- **String tension (kgf):** an estimate based on frequency, speaking length, selected diameter, and material density.
+| Laboratory | Scope |
+| --- | --- |
+| Scale extension and chromatic reconstruction | Investigation of compass changes and alternative scaling geometries. |
+| Wound string design | Analysis of core and winding configurations and their mechanical behaviour. |
+| String construction comparison | Comparison of the mechanical properties of alternative string constructions. |
+| Clavichord tangent analysis | Investigation of tangent geometry and associated string mechanics. |
+| Pitch & Scaling Adaptation | Exploration of changes in pitch, speaking lengths and plucking geometry. |
+| Pitch & Stringing Exploration | Investigation of mechanically admissible stringing across a range of pitches and commercial reference gauges, with material and load heatmaps and musical intervals relative to a reference pitch. |
 
-The application also includes a `c²` reference-diameter section for estimating a maximum possible string length and working-length ranges at two safety-factor settings. Its automatic instrument-type classification is based on the entered length of the sounding `c²`.
+## Scientific approach and limitations
 
-## Technology
+The application distinguishes physical calculations, documentary observations and analytical hypotheses. Where historical information is incomplete, missing values or uncertain interpretations are not equivalent to measured evidence. Historical gauge markings are retained independently of any proposed conversion into modern diameters.
 
-- HTML, CSS, and vanilla JavaScript
-- Chart.js for plotting, loaded from a CDN
-- Browser-based JSON import and export using the File API
+Mechanical calculations depend on the selected materials, wire properties, geometry and safety criteria. The pitch exploration laboratory uses a selective, multi-resolution search to concentrate calculations around detected transitions. Unsampled and operationally discarded regions are distinguished from calculated results; short-lived transitions between samples may not be detected.
 
-The calculator itself runs in the browser and does not require a backend. **An internet connection may be needed to load Chart.js** for the graphs unless the library is already cached or provided locally.
+A mechanically admissible stringing plan is not, by itself, evidence of historical authenticity, satisfactory sound or structural safety. Material strength data may be estimates or reference test values rather than certification of an individual wire batch. Results should be assessed alongside documentary evidence, measurements, material testing and professional judgement.
 
-## Notes and limitations
+The application has undergone automated numerical, functional and interface testing, including comparisons across its historical library. Browser-based interface testing has been carried out in Chromium.
 
-- The wire database is embedded in the HTML; **not every manufacturer has data for every material or diameter**. Empty cells may indicate unavailable data.
-- Note frequencies use equal temperament. The app is a **stringing and scaling calculator**, not a historical-temperament tuning simulator.
-- Safety factors, diameter choices, and tensions are **engineering estimates**, not guarantees against wire breakage. Check physical properties, the chosen wire, and the instrument's construction before applying the results to an actual instrument.
-- The initial **Nicolas Dufour – 1683** project is example content included in the supplied HTML, not a validated reference design.
+## Technical information
 
-## Publishing on GitHub Pages
+Stringing Calculator is a self-contained HTML application built with HTML, CSS and JavaScript. Calculations are performed locally in the browser, without a dedicated computational server or an installation process. The interface is available in English and Brazilian Portuguese, with light and dark themes.
 
-The project is a static web page. To publish it with GitHub Pages, you can rename `calculadora_cordas07.html` to `index.html`, commit it alongside this `README.md`, and enable GitHub Pages for the repository.
+The online application is hosted through GitHub Pages. To run a local copy, download `index.html` and open it in a modern browser.
+
+## Sources and acknowledgements
+
+The historical library and wire catalogues draw on published organological research, documentary measurements and material-property references. Source attributions and qualifications are retained within the application where available. The underlying publications should be consulted and cited when using their data for research, publication or historical reconstruction.
+
+## Contributing
+
+Corrections, reproducible bug reports, documentary references and scientifically grounded suggestions are welcome through the repository's [issue tracker](https://github.com/mv-pereira/Stringing-Calculator/issues). Contributions to historical or mechanical data should identify their sources, units and measurement or calculation basis. Proposed changes to numerical models should include supporting reasoning and reproducible test cases whenever possible.
+
+## Citation
+
+When referencing the application in research or publications, include the project title, repository or application URL, and date of access. Where specific historical or material data are used, cite their original sources as well. For reproducibility, record the relevant input assumptions and, when possible, the Git commit used.
 
 ## License
 
-No license is specified in the current HTML file. Add a `LICENSE` file if you want to define how others may use, modify, and redistribute the code.
+The original software is released under the [MIT License](LICENSE). It may be used, modified and redistributed under the terms of that license.
+
+Third-party publications, source materials and any content subject to separate rights remain governed by their respective terms. The MIT license does not grant rights in third-party material that the project is not entitled to license.
