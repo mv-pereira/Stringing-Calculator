@@ -324,6 +324,19 @@ html[data-theme=dark] #graphsCard .materialBand{opacity:.75}html[data-theme=dark
 #compassExtension:not(:has(#extensionResult>*)) #previewExtension:not(:disabled),#compassDesign:not(:has(#compassResult>*)) #previewCompassDesign:not(:disabled),#applyExtension:not(:disabled),#applyCompassDesign:not(:disabled){background:var(--accent);color:var(--onaccent);border-color:var(--accent);font-weight:600}
 #compassExtension:not(:has(#extensionResult>*)) #previewExtension:hover:not(:disabled),#compassDesign:not(:has(#compassResult>*)) #previewCompassDesign:hover:not(:disabled),#applyExtension:hover:not(:disabled),#applyCompassDesign:hover:not(:disabled){filter:brightness(1.12)}
 #cancelLaboratoryPreview:not(:disabled){background:var(--errorbg);color:var(--error);border-color:var(--error);font-weight:600}
+
+/* Hide native spinner in reference gauge field */
+#formField-Referencegaugemm::-webkit-inner-spin-button,
+#formField-Referencegaugemm::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+#formField-Referencegaugemm {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
 </style><style id="documentaryEvidenceStyle">.documentaryEvidence{display:block;font-size:11px;color:var(--muted);overflow-wrap:anywhere;margin-top:3px}#documentaryEvidenceDialog button{display:block;margin-top:8px}#documentaryEvidenceDialog p{font-size:12px;overflow-wrap:anywhere}
 #historicalLoadModulation{border:1px solid var(--line);border-radius:8px;padding:12px;margin:12px 0;background:var(--surface);min-width:0}
 #historicalLoadModulation .modulationHeading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
