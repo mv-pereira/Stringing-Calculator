@@ -20,7 +20,7 @@ Este manual destina-se a construtores, restauradores, conservadores, pesquisador
 - [4. Projetos, arquivos e worksheets](#projects)
 - [5. Instrumento, diapasão, registro e teclado](#instrument)
 - [6. Mensuras: medição, interpolação e mensuras complementares](#lengths)
-  - [6.1 Medição e edição](#measurement) · [6.2 Interpolação](#interpolation) · [6.3 Jogos complementares](#complementary)
+  - [6.1 Medição e edição](#measurement) · [6.2 Interpolação](#interpolation) · [6.3 Jogos complementares](#complementary) · [6.4 Pinçamento e ataque](#excitation)
 - [7. Fundamentos da mecânica das cordas](#mechanics)
 - [8. Configurações de referência e D²L](#reference)
 - [9. Fabricantes, catálogos e propriedades dos arames](#catalogues)
@@ -58,8 +58,8 @@ Abra a [calculadora](https://mv-pereira.github.io/Stringing-Calculator/). Não �
 | --- | --- |
 | 1 | Use **Open → New project** ou **Open stringing from library** para importar a variante histórica desejada para **Calculator**. |
 | 2 | Informe ou confirme **Instrument type**, **Pitch (Hz)**, **Register** e **Compass**. Cada jogo independente de cordas deve ter sua worksheet. |
-| 3 | Na tabela, introduza as mensuras vibrantes em **L (mm)**. Use **Keyboard** quando houver notas ausentes, oitava curta, teclas divididas ou dúvidas de correspondência física. |
-| 4 | Para completar lacunas geométricas, use **Interpolate**, após conferir as notas, os cursos e as divisões de cavalete. Estimativas devem ser conferidas antes de fabricar. |
+| 3 | Na tabela, introduza as mensuras vibrantes em **L (mm)**. Se tiver distâncias de pinçamento ou ataque, ative **Show Pluck / Strike**. Use **Keyboard** quando houver notas ausentes, oitava curta, teclas divididas ou dúvidas de correspondência física. |
+| 4 | Para completar lacunas geométricas, use **Interpolate**, após conferir as notas, os cursos e as divisões de cavalete. Inclua os pontos de pinçamento/ataque somente se desejar, marcando **Include plucking / striking points**. Estimativas devem ser conferidas antes de fabricar. |
 | 5 | Selecione **Wire maker**, **Safety limit (ST)** e **Reference gauge (mm)**. Como ponto de partida experimental, pode-se usar SF = −2 ST e uma bitola comercial adequada ao registro; não são valores universais. |
 | 6 | Escolha o modelo **D²L** e **Calculation mode**. Para um cravo com cordas lisas, o motor convencional é um bom ponto de partida; para graves encapados ou políticas específicas de piano/clavicórdio, examine o integrado. |
 | 7 | Confira o resultado: **Ø theor.**, **Ø wire**, materiais, **Show T / SF**, carga total e diagnósticos. Ajuste as escolhas se necessário. |
@@ -238,6 +238,8 @@ Prefira muitas âncoras distribuídas ao longo da escala, em especial em transi�
 
 **Verificação prática:** oculte deliberadamente algumas mensuras conhecidas em uma cópia do projeto, interpole e compare a previsão com os valores originais. Esse procedimento de validação por retirada de dados fornece uma ideia do erro geométrico para aquele instrumento, sem transformar o método em prova histórica.
 
+Os seis métodos acima referem-se às mensuras L e não foram alterados pela introdução do pinçamento. Para completar também P, marque **Include plucking / striking points**. A interpolação de P usa exclusivamente a reta entre as duas âncoras vizinhas em milímetros; a escolha do método de mensura continua independente. Confira as duas contagens na prévia antes de aplicar. **Clear Pluck / Strike estimates** remove as estimativas de pinçamento/ataque geradas pelo interpolador, incluindo membros vinculados, sem apagar mensuras nem medidas originais de P.
+
 <a id="complementary"></a>
 ### 6.3 Estimate lengths: estimar jogos complementares
 
@@ -256,6 +258,17 @@ Exemplo ilustrativo: se duas mensuras consecutivas do primeiro jogo são 400 e 3
 5. Use **Replace lengths** somente se aceitar a hipótese. As mensuras de trabalho dos jogos selecionados serão substituídas; as observações documentais e identidades físicas permanecem registradas.
 
 Não exclua da multiplicidade um jogo documental irmão apenas porque não deseja recalculá-lo. Jogos de registros diferentes, sequências físicas incompatíveis, lacunas na referência ou fronteiras de cavalete não fundamentadas são motivos de bloqueio. A referência não deve ser ela própria um jogo complementar estimado. Quando as medidas reais do segundo jogo existem e são confiáveis, prefira-as a esta hipótese.
+
+<a id="excitation"></a>
+### 6.4 Pinçamento e ataque — Pluck / Strike
+
+Na calculadora, **Show Pluck / Strike** revela a coluna **Pluck / Strike (mm)**, imediatamente após L. P é a distância, em milímetros, **desde o apoio do lado do nut/capodastro até o ponto de pinçamento ou ataque**, medida ao longo da corda vibrante. A coluna é ocultada por padrão; o tooltip do cabeçalho recorda a convenção. Um P documental pode ser conhecido mesmo quando L falta: preserve P, deixe L em branco e não invente a mensura. Se ambas são conhecidas, a geometria admissível exige 0 < P < L. L−P e 100 × P/L (%) são resultados derivados, não medidas independentes de origem.
+
+Os valores documentais, medidos, assumidos, interpolados e extrapolados têm proveniência. Um conflito ou datum incerto exige revisão, não média automática. O programa só propaga distâncias entre cordas de um coro quando o grupo de distância comum foi confirmado. Não cadastra pontos de tangência para clavicórdios nesta coluna; a análise de tangentes continua no Laboratório 4.
+
+**Previsão geométrica:** a interpolação de P é linear entre as duas âncoras vizinhas na ordem física dentro do segmento. Para extrapolar, utilize o Laboratório 1 ou o perfil do Laboratório 5: regressão linear com as **duas a cinco âncoras originais consecutivas mais próximas**. Com quatro âncoras utilizam-se as quatro; com três, as três; com duas, obtém-se a reta entre elas; com apenas uma, não há extrapolação. O horizonte máximo é de cinco posições. Estimativas anteriores não se tornam âncoras documentais.
+
+Não se extrapola automaticamente através de um cavalete dividido, de uma fronteira geométrica de excitação ou de uma presença/identidade indeterminada. A confirmação da continuidade dos saltarelos numa planta é uma avaliação construtiva, não uma autorização automática do modelo. Examine eventuais posições sem estimativa; mantenha-as desconhecidas se faltar evidência. A validação de Vater e Grimaldi favoreceu P absoluto, mas não prova linearidade espacial em todas as famílias: a ordem das cordas não é uma planta 2D. A razão P/L continua disponível em tabelas, gráficos e análise, não como grandeza de previsão.
 
 <a id="mechanics"></a>
 ## 7. Fundamentos da mecânica das cordas
@@ -515,6 +528,7 @@ Use duas cópias do mesmo projeto, com A, L, referência D²L, SF e fabricante i
 | --- | --- |
 | **Note** | Nota da linha. Clique no cabeçalho para mudar a notação. |
 | **L (mm)** | Mensura de trabalho editável; uma estimativa pode ter aparência própria. |
+| **Pluck / Strike (mm)** | Distância desde o nut/capodastro até o ponto de pinçamento/ataque; visível com **Show Pluck / Strike**. Pode existir sem L; a razão e a distância complementar aguardam ambas as dimensões. |
 | **Ø hist.** | Diâmetro métrico documental quando disponível. Pode não descrever a mesma função construtiva do diâmetro atual. |
 | **Gauge hist.** | Marcação histórica original, mesmo na ausência de conversão métrica. |
 | **~Ø hist.** | Diâmetro histórico conjectural, quando uma hipótese de conversão permitida é selecionada. O til indica estimativa, não medida. |
@@ -591,7 +605,7 @@ A biblioteca integrada contém 295 variantes documentais. Uma variante pode repr
 
 ### 13.1 Localizar e ler uma fonte
 
-Na área histórica, navegue pelas famílias/instrumentos, utilize a busca ou as entradas de referência e escolha a variante. Leia o nome, data, descrição, registro, tabelas, unidades, notas de qualificação e citações. Tabelas podem incluir mensuras, gauges, diâmetros, dados de encapamento, constantes e distribuição de bitolas por intervalos, conforme a documentação disponível.
+Na área histórica, navegue pelas famílias/instrumentos, utilize a busca ou as entradas de referência e escolha a variante. Leia o nome, data, descrição, registro, tabelas, unidades, notas de qualificação e citações. Tabelas podem incluir mensuras, pontos de pinçamento/ataque, gauges, diâmetros, dados de encapamento, constantes e distribuição de bitolas por intervalos, conforme a documentação disponível.
 
 Não confunda uma medida registrada pelo autor, uma série de cordas de restauração, um valor reconstruído, uma observação isolada ou uma hipótese de transposição. A tabela documental mantém a referência aos rótulos da fonte, mesmo quando a calculadora oferece um mapeamento operacional de oitava curta.
 
@@ -604,7 +618,7 @@ Após importar:
 1. Confira a família e o registro sonoro. Confirme em **Keyboard** se o registro não estiver estabelecido.
 2. Confira o diapasão e sua qualificação; use uma opção documental apenas quando pertinente.
 3. Examine notas ausentes, desconhecidas, compartilhamentos e ordem física.
-4. Verifique as mensuras e aplique a interpolação quando justificável.
+4. Verifique separadamente as mensuras e os pontos de pinçamento/ataque importados. Confira as origens e indicações editoriais. Aplique a interpolação de L e, opcionalmente, de P quando justificável.
 5. Confira o fabricante, a bitola e nota de referência e o SF. Dados de encordoamento podem estar pendentes mesmo com uma geometria completa.
 
 ### 13.3 Gauges históricos
@@ -635,6 +649,7 @@ O painel **Graphs · calculated physical states** fornece representações do en
 | fL | Proximidade às possibilidades mecânicas dos materiais e a forma da escala. |
 | SF | Regiões próximas aos limites escolhidos, incluindo mudanças abruptas. |
 | D²L | Tendência de massa geométrica de cordas lisas, em relação ao perfil de referência. A comparação usa a grandeza aplicável, não trata encapamentos como cordas lisas equivalentes sem qualificação. |
+| Plucking / striking points | Sexto gráfico, disponível quando há pontos elegíveis. P/L (%) é a visualização inicial; alterne para P (mm) para examinar a distância absoluta. Identifique origem e segmentos; pontos com P conhecido e L ausente podem ser vistos em P (mm), nunca como P/L igual a zero. |
 
 As opções de visualização e séries de referência dependem da grandeza. Nos gráficos de mensura, examine as referências mecânicas de comprimento de trabalho quando disponíveis; elas indicam limites sob as hipóteses atuais, não a mensura histórica correta.
 
@@ -760,9 +775,9 @@ Os seis laboratórios oferecem espaços de investigação complementares. São a
 
 | Problema | O que se mantém | O que se investiga |
 | --- | --- | --- |
-| Lacuna numa escala existente (Interpolate) | Âmbito, âncoras e geometria conhecida | Mensuras faltantes. |
+| Lacuna numa escala existente (Interpolate) | Âmbito, âncoras e geometria conhecida | Mensuras faltantes; opcionalmente P em mm por interpolação linear. |
 | Mensuras de jogos complementares | Geometria de um jogo de referência | Espaçamento entre cursos de jogos do mesmo registro. |
-| Laboratório 1 | Geometria preservada e restrições de construção | Novas notas, reconstrução ou redução do âmbito. |
+| Laboratório 1 | Geometria preservada e restrições de construção | Novas notas, reconstrução ou redução do âmbito; estimativa opcional de P para novas posições. |
 | Laboratório 2 | Frequência, mensura e parâmetros especificados | Encapamento, massa e tensão, inclusive projeto inverso. |
 | Laboratório 3 | Estado sonoro comum | Alternativas de construção física. |
 | Laboratório 4 | Corda e geometria axial escolhidas | Resposta ideal à tangente e contato com hélice. |
@@ -799,7 +814,7 @@ A última política não significa que a referência continua sendo apropriada a
 3. Use **Extend to note** e as setas para definir a nota extrema de destino. A quantidade de notas é apresentada.
 4. Informe **Maximum new length (mm)** e, se necessário, **Final length (mm)**. O máximo é uma restrição dimensional; a mensura final é um alvo explícito para a nova extremidade. Não confunda os dois campos.
 5. Abra **Advanced terminal geometry / divided bridges** se houver restrições adicionais.
-6. Clique **Preview extension**, compare as alternativas geométricas e selecione uma compatível com a construção pretendida.
+6. Se desejar estimar também o pinçamento/ataque das novas notas, marque **Extrapolate plucking / striking points** e confira o limite de posições (§ 18.7). Clique **Preview extension**, compare as alternativas geométricas e selecione uma compatível com a construção pretendida.
 7. Clique **Evaluate mechanical consequences** para calcular o encordoamento da proposta sem aplicá-la. Revise cargas, SF e novas cordas.
 8. **Apply selected geometry** modifica o projeto somente após a validação da proposta.
 
@@ -848,6 +863,18 @@ Ao utilizar cavaletes divididos, escolha a associação dos segmentos dos dois j
 ### 18.6 Aplicar ou cancelar
 
 Use **Cancel preview** para descartar propostas; **Refresh project / controls** quando a origem mudar; **Undo last application** para desfazer a última aplicação enquanto permitido. Sempre exporte um JSON antes de uma reconstrução extensa. Quando o objetivo for apenas completar mensuras faltantes sem alterar o âmbito, retorne ao interpolador comum.
+
+### 18.7 Extrapolate plucking / striking points
+
+A opção **Extrapolate plucking / striking points** (Extrapolar pontos de pinçamento / ataque) fica no painel do Laboratório 1 para extensão grave/aguda e reconstrução cromática. Começa desmarcada; não modifica o resultado de mensura quando desativada. Não se aplica à redução do âmbito nem ao clavicórdio.
+
+- **Limit (0–5 positions; blank = up to 5):** horizonte máximo de previsão de P além da âncora terminal mais próxima. Zero impede extrapolação terminal; em branco, permite as novas posições elegíveis até cinco. Não é o limite de mensura (mm) e tampouco limita a extensão de L.
+- **Also interpolate new interior points linearly:** na reconstrução cromática, permite preencher novas posições interiores entre âncoras elegíveis; a estimativa é feita por interpolação linear. Não é necessário extrapolar para recuperar uma lacuna interior.
+- A extrapolação é uma regressão linear em **P (mm)** das 2–5 âncoras originais consecutivas mais próximas do lado pertinente. Com cinco disponíveis, usa cinco; com quatro, usa quatro; com três, usa três; com duas, usa duas. Uma única âncora não basta.
+
+Ao avaliar cada geometria, a prévia apresenta as novas posições, L, P, P/L e informação sobre o método ou motivo de omissão. O número de âncoras da regressão identifica a opção efetivamente usada. As mensuras são calculadas pelos métodos de geometria existentes do laboratório, separadamente; a razão P/L é informativa. Uma candidata de cavalete dividido pode não ter âncoras de excitação no novo segmento; nesse caso, P permanece desconhecido. Nenhum ponto existente é sobrescrito. A aplicação com cobertura parcial exige confirmação.
+
+**Exemplo:** para Grimaldi, estender até FF com a mensura de FF fixada num limite pode gerar alternativas de cavalete contínuo ou dividido. O P em mm segue a tendência local somente se o segmento for elegível; não force o nut a acompanhar a mudança de L. Se a continuidade da linha de saltarelos através de uma divisão for estabelecida na planta, compare-a geometricamente fora da hipótese automática atual. O gráfico ordinal não equivale a coordenadas reais do nut/cavalete.
 
 <a id="lab2"></a>
 ## 19. Laboratório 2 — Wound string design
@@ -1030,7 +1057,7 @@ Se a frequência de referência do projeto é $A_r$ e o novo diapasão é $A_t$,
 
 $$k=A_r/A_t,\qquad L_t=kL_r,\qquad P_t=kP_r.$$
 
-P representa a distância de pinçamento conforme a convenção geométrica utilizada no perfil; o laboratório também apresenta $L-P$ e $P/L$. Mantenha o mesmo extremo de medição ao introduzir todos os pinçamentos. A razão P/L permanece constante sob uma homotetia ideal.
+P representa a distância absoluta desde o apoio do lado do nut/capodastro até o ponto de pinçamento ou ataque, medida ao longo da corda vibrante; o laboratório também apresenta $L-P$ e $P/L$ quando L e P forem conhecidos e admissíveis. A transformação proporcional conjunta multiplica cada dimensão conhecida pelo mesmo fator k; a razão P/L permanece constante sob uma homotetia ideal. Isso é distinto da interpolação ou extrapolação de medidas ausentes, que usa somente P (mm).
 
 Exemplo: de A415,3 para A440, $k=0,9438636...$. Uma mensura de 350 mm se torna aproximadamente 330,35 mm. Um ponto de pinçamento de 35 mm se torna 33,04 mm, conservando P/L = 10%. Se a construção física e a referência forem mantidas, fL e a tensão ideal permanecem invariantes entre o estado na referência e o estado adaptado. O estado na referência pode não coincidir com a tensão atual se A_r for escolhido de outra forma.
 
@@ -1050,22 +1077,23 @@ Abra o laboratório e use **Refresh project** para capturar o projeto atual quan
 
 Um limite de trabalho incompleto não deve ser empregado como se fosse um limite global do instrumento. O motor identifica os limites das construções fixadas, as cordas determinantes e dados faltantes. Referências práticas, ruptura nominal e critério de SF são distintos; não deduza um limite global por uma única nota favorável.
 
-### 22.3 Plucking points — perfil de pinçamentos
+### 22.3 Plucking / striking points — perfil de pinçamento e ataque
 
-Selecione a worksheet e informe **P (mm)** em cada linha com L conhecida. O valor deve satisfazer `0 < P < L`. Pode-se preencher manualmente, colar uma coluna de valores ou colar pares nota/valor correspondentes às linhas da worksheet. O laboratório valida a correspondência musical, a extensão da colagem e a geometria; uma nota incompatível não deve ser ignorada.
+Selecione a worksheet para visualização e informe **P (mm)** desde o nut/capodastro. P é positivo; quando L é conhecida, exige-se 0 < P < L. A falta de L não invalida, por si só, P conhecido: a razão e a distância complementar ficam indisponíveis. Pode-se preencher manualmente, colar uma coluna de valores ou colar pares nota/valor correspondentes às linhas da worksheet. O laboratório valida a correspondência musical, a extensão da colagem e a geometria; uma nota incompatível não deve ser ignorada. Dados canônicos da calculadora e suas proveniências são a base do perfil.
 
-**Load documentary points** recupera as observações pertinentes que ainda não foram usadas. Um pinçamento documental cuja geometria não corresponda à mensura atual pode ficar separado para revisão, não ser aceito silenciosamente. Quando for necessário introduzi-lo como hipótese, faça-o explicitamente e registre a fonte.
+**Review documentary points** permite consultar as observações e revisar as que exigem atenção. Uma observação em conflito ou com datum/identidade incompatível não é aceita silenciosamente. Registre qualquer decisão ou hipótese.
 
 | Controle | Finalidade |
 | --- | --- |
-| Interpolation — Linear · P/L | Interpola linearmente a razão de pinçamento entre âncoras, calculando P a partir de cada L. Útil para estudar a progressão relativa da posição de pinçamento. |
-| Interpolation — Linear · P (mm) | Interpola a distância absoluta entre âncoras. Útil quando a geometria de uma linha de pinçamentos é aproximadamente linear em comprimento. |
-| Extrapolation limit (positions) | Número máximo de posições de extrapolação além das âncoras (0–127); zero evita extrapolação. Use limites pequenos e justificados. |
-| Interpolate | Calcula estimativas dentro de cada worksheet e segmento, sem inventar uma âncora ausente. |
-| Clear estimates | Desativa/limpa as estimativas derivadas, preservando observações introduzidas. |
-| Export / Import profile JSON | Salva e recupera os dados de pinçamento, condicionados à mesma identidade e geometria de origem. Não é o JSON integral do projeto. |
+| Worksheet to display | Seleciona as linhas exibidas; as operações do perfil abrangem as worksheets pertinentes. |
+| Extrapolation limit (positions) | De 0 a 5 posições além da âncora terminal mais próxima; zero evita extrapolação. |
+| Interpolate | Interpola lacunas interiores linearmente em P (mm); se o limite for positivo, extrapola por regressão linear das duas a cinco âncoras originais consecutivas mais próximas. |
+| Clear estimates | Desativa/limpa as estimativas de perfil, preservando observações introduzidas. |
+| Export / Import profile JSON | Salva e recupera um rascunho de edições, condicionado à mesma identidade, geometria e evidência canônicas. Não é o JSON integral do projeto. |
 
-As origens podem ser documentado, informado, hipótese, interpolado, extrapolado ou desconhecido. Um valor fora da razão local das âncoras requer revisão. Não combine trechos separados por uma divisão geométrica sem fundamentação. O programa pode adaptar L mesmo sem todos os pinçamentos conhecidos; P ausente permanece ausente.
+Não existe mais seletor de grandeza ou de método para a previsão do perfil: usa-se exclusivamente P em mm. A regressão usa todas as âncoras consecutivas úteis até cinco, inclusive quatro; com uma ou nenhuma, não extrapola. P/L (%) e L−P são resultados derivados, conservados para interpretação, comparações e exportações. A aplicação da adaptação proporcional continua escalando L e P por k, sem transformar P/L em método de preenchimento.
+
+As origens podem ser documentado, medido, assumido, interpolado, extrapolado ou desconhecido. Não combine trechos separados por fronteiras geométricas. O programa pode adaptar L sem todos os pinçamentos, ou adaptar um P independente sem L; as dimensões não informadas permanecem desconhecidas quando não há previsão habilitada e admissível. Projetos antigos preservam valores e métodos registrados. Ao importar um rascunho de perfil antigo com opções de previsão retiradas, uma confirmação permite recuperar apenas as edições registradas, sem repetir nem limpar automaticamente estimativas; use **Interpolate** deliberadamente para gerar previsões sob o novo critério.
 
 ### 22.4 Comparações e prévia
 
@@ -1219,7 +1247,7 @@ O custo depende do número de posições, da quantidade de bitolas, das transiç
 | Imagem de gráfico | Registro visual para relatório, discussão e publicação. | Dados numéricos originais. |
 | CSVs de materiais e corte | Aquisição e planejamento de fabricação por identidade física. | Avaliação estrutural ou mecânica de segurança. |
 | **Export laboratory JSON** | Resultados e hipóteses de um experimento dos laboratórios individuais. | Projeto integral que pode ser aberto como uma worksheet. |
-| Perfil JSON de pinçamento | Observações, hipóteses e opções de interpolação do Laboratório 5; geometria vinculada. | JSON de projeto. |
+| Perfil JSON de pinçamento/ataque | Edições de perfil, identidade, geometria/evidência de origem, política linear em P (mm) e limite de extrapolação do Laboratório 5. | JSON de projeto. |
 | CSV e JSON da adaptação | Registro do estudo de geometria e candidato adaptado, quando existente. | Aprovação automática de uma proposta incompatível. |
 | **Export grid CSV / Export selected CSV** | Grade da exploração de diapasão/bitola e estado detalhado do ponto selecionado. | Encordoamento aplicado automaticamente ao projeto. |
 
@@ -1353,8 +1381,9 @@ Compare os gráficos do encordoamento original e modulado em projetos salvos sep
 | Course / curso | Posição física de encordoamento na geometria. |
 | Physical ID | Identificador de uma corda física, inclusive quando possui vários estados musicais. |
 | Speaking length (L) | Mensura ou comprimento vibrante. |
-| Plucking point (P) | Distância de pinçamento segundo a convenção geométrica adotada. |
-| L−P | Distância complementar ao pinçamento. |
+| Plucking / striking point (P) | Distância desde o nut/capodastro até o ponto de pinçamento/ataque, medida ao longo da corda, em mm. |
+| L−P | Distância do ponto de pinçamento/ataque ao cavalete, quando L e P são admissíveis. |
+| P/L (%) | Posição relativa de pinçamento/ataque; grandeza derivada para análise e gráficos, não método de estimativa. |
 | fL | Produto de frequência e mensura em m/s. |
 | Gauge | Bitola ou marcação de bitola; depende do contexto histórico/comercial. |
 | Ø theor. | Diâmetro teórico da progressão de encordoamento. |

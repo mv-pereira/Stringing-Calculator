@@ -17,6 +17,7 @@ Its purpose is to support informed decisions about stringing and instrument geom
 - **String mechanics:** calculation of tension, stress, linear mass, frequency–length relationships, breaking limits, safety factors and total string load.
 - **Stringing design:** D²L-based gauge distribution, automatic selection of materials and commercial wire diameters, manual specifications, configurable wire catalogues and historical load modulation.
 - **Instrument geometry:** interpolation of missing speaking lengths, estimation of complementary lengths, compass extension and chromatic reconstruction, with support for multiple registers, short octaves and shared physical strings.
+- **Plucking and striking geometry:** independent nut-side distances in millimetres, editable in the Calculator and imported from documentary sources where available. Optional linear interpolation and terminal linear regression (two to five consecutive original anchors, at most five positions beyond the measured range); the relative position P/L is available for analysis and graphs, not as a prediction method. Clavichord tangent analysis remains separate.
 - **String construction:** plain and wound strings, including open and close winding models, with comparisons between alternative constructions.
 - **Historical research:** an integrated library of 295 documentary variants, with instrument measurements, historical gauge markings and source information where available. Historical references can be compared with the current project.
 - **Workshop planning:** physical string counts, material requirements and purchase estimates, fabrication information, graphical analysis and data export.
@@ -28,22 +29,24 @@ Six dedicated laboratories complement the main calculator. They support comparat
 
 | Laboratory | Scope |
 | --- | --- |
-| Scale extension and chromatic reconstruction | Investigation of compass changes and alternative scaling geometries. |
+| Scale extension and chromatic reconstruction | Investigation of compass changes and alternative scaling geometries, with optional estimation of plucking/striking points in absolute millimetres for eligible new positions. |
 | Wound string design | Analysis of core and winding configurations and their mechanical behaviour. |
 | String construction comparison | Comparison of the mechanical properties of alternative string constructions. |
 | Clavichord tangent analysis | Investigation of tangent geometry and associated string mechanics. |
-| Pitch & Scaling Adaptation | Exploration of changes in pitch, speaking lengths and plucking geometry. |
+| Pitch & Scaling Adaptation | Exploration of changes in pitch, speaking lengths and plucking/striking geometry; proportional transformation of both dimensions, with optional linear completion of the point profile. |
 | Pitch & Stringing Exploration | Investigation of mechanically admissible stringing across a range of pitches and commercial reference gauges, with material and load heatmaps and musical intervals relative to a reference pitch. |
 
 ## Scientific approach and limitations
 
 The application distinguishes physical calculations, documentary observations and analytical hypotheses. Where historical information is incomplete, missing values or uncertain interpretations are not equivalent to measured evidence. Historical gauge markings are retained independently of any proposed conversion into modern diameters.
 
+Speaking length L and plucking/striking distance P are independent observations. P is measured from the nut (or the nut-side speaking end) along the vibrating string; P/L and L−P require both valid dimensions. Point predictions are performed only in P (mm), within eligible construction/excitation segments, and are optional. Provenance and original values are retained; an unresolved segment or insufficient original anchors can prevent prediction. The linear approach was evaluated on two harpsichord plans (Vater and Grimaldi); it should not be assumed to describe every instrument geometry. Uniform pitch adaptation may scale L and P together while retaining their ratio.
+
 Mechanical calculations depend on the selected materials, wire properties, geometry and safety criteria. The pitch exploration laboratory uses a selective, multi-resolution search to concentrate calculations around detected transitions. Unsampled and operationally discarded regions are distinguished from calculated results; short-lived transitions between samples may not be detected.
 
 A mechanically admissible stringing plan is not, by itself, evidence of historical authenticity, satisfactory sound or structural safety. Material strength data may be estimates or reference test values rather than certification of an individual wire batch. Results should be assessed alongside documentary evidence, measurements, material testing and professional judgement.
 
-The application has undergone automated numerical, functional and interface testing, including comparisons across its historical library. Browser-based interface testing has been carried out in Chromium.
+The application has undergone automated numerical, functional and interface testing, including comparisons across its historical library. Browser-based interface testing has been carried out in Chromium in earlier revisions; the latest simplification of plucking/striking prediction has been checked by numerical and core regression tests.
 
 ## Technical information
 
